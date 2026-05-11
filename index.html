@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+<title>中国文科生就业难原因深度研究报告</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif}
+:root{--primary:#6c3483;--primary-light:#8e44ad;--accent:#e74c3c;--warn:#f39c12;--gold:#f1c40f;--bg:#f4f1f8;--card:#fff;--text:#2c3e50;--text-light:#7f8c8d}
+body{background:var(--bg);color:var(--text);line-height:1.85;font-size:16px}
+.header{background:linear-gradient(135deg,#4a235a 0%,#6c3483 40%,#8e44ad 70%,#f39c12 100%);color:#fff;padding:50px 20px;text-align:center;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.header h1{font-size:2em;margin-bottom:12px;letter-spacing:3px;position:relative}
+.header .sub{font-size:1.05em;opacity:.92;position:relative;max-width:600px;margin:0 auto}
+.header .meta{margin-top:14px;font-size:.88em;opacity:.7;position:relative}
+.nav-bar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);box-shadow:0 2px 12px rgba(0,0,0,.08);padding:10px 0;overflow-x:auto;white-space:nowrap;text-align:center}
+.nav-bar a{display:inline-block;padding:6px 14px;margin:0 1px;color:var(--primary);text-decoration:none;border-radius:20px;font-size:.82em;transition:.3s;font-weight:500}
+.nav-bar a:hover{background:var(--primary);color:#fff}
+.container{max-width:1100px;margin:0 auto;padding:16px}
+.section{background:var(--card);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 2px 16px rgba(0,0,0,.05)}
+.section h2{font-size:1.35em;color:var(--primary);margin-bottom:16px;padding-bottom:8px;border-bottom:3px solid var(--primary);display:inline-block}
+.section h3{font-size:1.1em;color:#2c3e50;margin:18px 0 10px}
+.chart-wrap{max-width:650px;margin:18px auto;position:relative}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+@media(max-width:768px){.chart-grid{grid-template-columns:1fr}}
+.chart-grid .chart-wrap{max-width:100%}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.9em}
+table th,td{padding:7px 10px;border:1px solid #d0c5dd;text-align:center}
+table th{background:var(--primary);color:#fff;font-weight:600}
+table tr:nth-child(even){background:#f0ebf5}
+.stat-row{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.stat-card{flex:1;min-width:110px;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;padding:14px;border-radius:11px;text-align:center}
+.stat-card .num{font-size:1.6em;font-weight:700}
+.stat-card .label{font-size:.82em;opacity:.9;margin-top:3px}
+.finding{background:linear-gradient(135deg,#4a235a10,#8e44ad10);border-left:4px solid var(--primary);padding:12px 14px;margin:12px 0;border-radius:0 8px 8px 0;font-size:.95em}
+.finding strong{color:var(--primary)}
+.insight{background:linear-gradient(135deg,#27ae6010,#2ecc7110);border-left:4px solid #27ae60;padding:12px 14px;margin:12px 0;border-radius:0 8px 8px 0}
+.warning{background:linear-gradient(135deg,#e74c3c10,#c0392b10);border-left:4px solid #e74c3c;padding:12px 14px;margin:12px 0;border-radius:0 8px 8px 0}
+.highlight{background:linear-gradient(135deg,#f39c1210,#f1c40f10);border-left:4px solid #f39c12;padding:12px 14px;margin:12px 0;border-radius:0 8px 8px 0}
+p{margin:9px 0;text-indent:2em;font-size:.97em}
+.toc{background:#e8e0f0;border-radius:12px;padding:20px;margin:20px 0}
+.toc li{margin:5px 0;list-style:none}
+.toc a{color:var(--primary);text-decoration:none;font-size:.95em}
+.toc a:hover{text-decoration:underline}
+ul,ol{padding-left:22px;margin:9px 0}
+li{margin:3px 0;font-size:.95em}
+.conclusion{background:linear-gradient(135deg,#4a235a,#6c3483);color:#fff;padding:28px;border-radius:14px;margin:24px 0}
+.conclusion h2{color:#fff!important;border-bottom-color:rgba(255,255,255,.5)!important}
+.conclusion li,.conclusion p{color:#fff!important}
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:768px){.factor-grid{grid-template-columns:1fr}}
+.factor-card{border:1px solid #d0c5dd;border-radius:10px;padding:16px;background:#fafbfc}
+.factor-card h4{color:var(--primary);margin-bottom:6px;font-size:.95em}
+.factor-card p{font-size:.9em;text-indent:0}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>中国文科生就业难原因深度研究</h1>
+  <div class="sub">A Comprehensive Analysis of the Employment Challenges Facing Chinese Liberal Arts Graduates</div>
+  <div class="meta">2026年专项研究报告 | 聚焦八大文科门类 | 学科结构·市场错配·AI冲击·制度分析</div>
+</div>
+
+<div class="nav-bar">
+  <a href="#mthd">研究设计</a>
+  <a href="#scope">文科界定</a>
+  <a href="#supply">供给分析</a>
+  <a href="#demand">需求分析</a>
+  <a href="#ai">AI冲击</a>
+  <a href="#salary">薪资落差</a>
+  <a href="#gender">性别视角</a>
+  <a href="#edu">教育体制</a>
+  <a href="#psy">心理文化</a>
+  <a href="#policy">政策评估</a>
+  <a href="#model">归因模型</a>
+  <a href="#concl">结论建议</a>
+</div>
+
+<div class="container">
+
+<div class="toc">
+  <h3>报告目录</h3>
+  <ol>
+    <li><a href="#mthd">一、研究设计与方法</a></li>
+    <li><a href="#scope">二、文科的界定与学科分类</a></li>
+    <li><a href="#supply">三、供给端：文科教育扩张的结构性矛盾</a></li>
+    <li><a href="#demand">四、需求端：文科岗位市场的结构性变迁</a></li>
+    <li><a href="#ai">五、AI冲击：文科岗位的替代危机</a></li>
+    <li><a href="#salary">六、薪资落差：教育回报率的学科分化</a></li>
+    <li><a href="#gender">七、性别维度：文科就业的女性化困境</a></li>
+    <li><a href="#edu">八、文科教育的体制性缺陷</a></li>
+    <li><a href="#psy">九、心理与社会文化因素</a></li>
+    <li><a href="#policy">十、政策应对与效果评估</a></li>
+    <li><a href="#model">十一、整合归因模型</a></li>
+    <li><a href="#concl">十二、研究结论与对策建议</a></li>
+  </ol>
+</div>  options: { responsive: true, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true } } }
+});
+
+// 11 归因模型
+new Chart(document.getElementById("chart_model"), {
+  type: "doughnut",
+  data: {
+    labels: ["AI技术替代 26%","供给结构性过剩 22%","教育-市场错配 18%","经济降速+行业萎缩 14%","制度性资源偏斜 10%","性别歧视叠加 6%","社会心理因素 4%"],
+    datasets: [{ data: [26, 22, 18, 14, 10, 6, 4], backgroundColor: ["#e74c3c","#6c3483","#8e44ad","#f39c12","#3498db","#c39bd3","#95a5a6"] }]
+  },
+  options: { responsive: true, plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 10 } } } } }
+});
+</script>
+
+</body>
+</html>
