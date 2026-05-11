@@ -7,10 +7,9 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif}
-:root{--primary:#6c3483;--primary-light:#8e44ad;--accent:#e74c3c;--warn:#f39c12;--gold:#f1c40f;--bg:#f4f1f8;--card:#fff;--text:#2c3e50;--text-light:#7f8c8d}
+:root{--primary:#6c3483;--primary-light:#8e44ad;--accent:#e74c3c;--warn:#f39c12;--bg:#f4f1f8;--card:#fff;--text:#2c3e50;--text-light:#7f8c8d}
 body{background:var(--bg);color:var(--text);line-height:1.85;font-size:16px}
 .header{background:linear-gradient(135deg,#4a235a 0%,#6c3483 40%,#8e44ad 70%,#f39c12 100%);color:#fff;padding:50px 20px;text-align:center;position:relative;overflow:hidden}
-.header::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
 .header h1{font-size:2em;margin-bottom:12px;letter-spacing:3px;position:relative}
 .header .sub{font-size:1.05em;opacity:.92;position:relative;max-width:600px;margin:0 auto}
 .header .meta{margin-top:14px;font-size:.88em;opacity:.7;position:relative}
@@ -22,9 +21,6 @@ body{background:var(--bg);color:var(--text);line-height:1.85;font-size:16px}
 .section h2{font-size:1.35em;color:var(--primary);margin-bottom:16px;padding-bottom:8px;border-bottom:3px solid var(--primary);display:inline-block}
 .section h3{font-size:1.1em;color:#2c3e50;margin:18px 0 10px}
 .chart-wrap{max-width:650px;margin:18px auto;position:relative}
-.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
-@media(max-width:768px){.chart-grid{grid-template-columns:1fr}}
-.chart-grid .chart-wrap{max-width:100%}
 table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.9em}
 table th,td{padding:7px 10px;border:1px solid #d0c5dd;text-align:center}
 table th{background:var(--primary);color:#fff;font-weight:600}
@@ -35,7 +31,6 @@ table tr:nth-child(even){background:#f0ebf5}
 .stat-card .label{font-size:.82em;opacity:.9;margin-top:3px}
 .finding{background:linear-gradient(135deg,#4a235a10,#8e44ad10);border-left:4px solid var(--primary);padding:12px 14px;margin:12px 0;border-radius:0 8px 8px 0;font-size:.95em}
 .finding strong{color:var(--primary)}
-.insight{background:linear-gradient(135deg,#27ae6010,#2ecc7110);border-left:4px solid #27ae60;padding:12px 14px;margin:12px 0;border-radius:0 8px 8px 0}
 .warning{background:linear-gradient(135deg,#e74c3c10,#c0392b10);border-left:4px solid #e74c3c;padding:12px 14px;margin:12px 0;border-radius:0 8px 8px 0}
 .highlight{background:linear-gradient(135deg,#f39c1210,#f1c40f10);border-left:4px solid #f39c12;padding:12px 14px;margin:12px 0;border-radius:0 8px 8px 0}
 p{margin:9px 0;text-indent:2em;font-size:.97em}
@@ -53,57 +48,256 @@ li{margin:3px 0;font-size:.95em}
 .factor-card{border:1px solid #d0c5dd;border-radius:10px;padding:16px;background:#fafbfc}
 .factor-card h4{color:var(--primary);margin-bottom:6px;font-size:.95em}
 .factor-card p{font-size:.9em;text-indent:0}
+.s{font-size:.78em;color:#6c3483;cursor:help;border-bottom:1px dotted #6c3483}
+.s:hover{background:#f0ebf5}
+.r{font-size:.75em;color:#7f8c8d;text-indent:0;margin:2px 0}
+.ref{font-size:.82em;color:var(--text-light);margin:4px 0;text-indent:0}
+.ref-section{background:#f4f1f8;border-radius:10px;padding:18px;margin:20px 0}
+.ref-section h3{color:var(--primary);margin-bottom:10px}
 </style>
 </head>
-<body>
-
-<div class="header">
-  <h1>中国文科生就业难原因深度研究</h1>
-  <div class="sub">A Comprehensive Analysis of the Employment Challenges Facing Chinese Liberal Arts Graduates</div>
-  <div class="meta">2026年专项研究报告 | 聚焦八大文科门类 | 学科结构·市场错配·AI冲击·制度分析</div>
+<th>权重</th><th>核心机制</th></tr>
+    <tr><td>1</td><td><strong>AI技术替代</strong></td><td>26%</td><td>LLM可替代大量文科可编码认知劳动</td></tr>
+    <tr><td>2</td><td><strong>供给结构性过剩</strong></td><td>22%</td><td>低成本扩张导致文科毕业生远超市场优质岗位</td></tr>
+    <tr><td>3</td><td><strong>教育-市场错配</strong></td><td>18%</td><td>课程陈旧、实践缺失、跨学科能力不足</td></tr>
+    <tr><td>4</td><td><strong>经济降速+行业萎缩</strong></td><td>14%</td><td>教培/房地产/传媒等行业大幅收缩</td></tr>
+    <tr><td>5</td><td><strong>制度性资源偏斜</strong></td><td>10%</td><td>科研经费、评价体系长期偏理工轻文科</td></tr>
+    <tr><td>6</td><td><strong>性别歧视叠加</strong></td><td>6%</td><td>文科女性化+就业市场性别偏见的双重效应</td></tr>
+    <tr><td>7</td><td><strong>社会心理因素</strong></td><td>4%</td><td>"文科无用论"话语对就业信心的侵蚀</td></tr>
+  </table>
 </div>
 
-<div class="nav-bar">
-  <a href="#mthd">研究设计</a>
-  <a href="#scope">文科界定</a>
-  <a href="#supply">供给分析</a>
-  <a href="#demand">需求分析</a>
-  <a href="#ai">AI冲击</a>
-  <a href="#salary">薪资落差</a>
-  <a href="#gender">性别视角</a>
-  <a href="#edu">教育体制</a>
-  <a href="#psy">心理文化</a>
-  <a href="#policy">政策评估</a>
-  <a href="#model">归因模型</a>
-  <a href="#concl">结论建议</a>
-</div>
-
-<div class="container">
-
-<div class="toc">
-  <h3>报告目录</h3>
+<div class="conclusion" id="concl">
+  <h2>十二、研究结论与对策建议</h2>
+  <h3>核心结论</h3>
+  <div class="finding" style="background:rgba(255,255,255,.12);border-left-color:rgba(255,255,255,.6);">
+    <strong>结论一：文科生就业难是"技术与结构的双重挤压"型问题</strong><br>
+    与理工科面临的经济周期波动不同，文科生面临的AI替代是不可逆的结构性冲击——随着LLM能力持续提升，翻译、初级文案、法律检索等大量文科底层岗位将永久消失。这一趋势不以就业政策为转移。<span class="s" title="Goldman Sachs；清华大学AIGC报告">[S8][S9]</span>
+  </div>
+  <div class="finding" style="background:rgba(255,255,255,.12);border-left-color:rgba(255,255,255,.6);">
+    <strong>结论二："低成本扩张"的恶果正在集中释放</strong><br>
+    过去20多年大量高校以低成本模式扩张文科专业，将"应然"的人文教育异化为"实然"的文凭生产。当文凭不再稀缺，文科的就业溢价自然归零。<span class="s" title="教育部专业备案与招生数据">[S3]</span>
+  </div>
+  <div class="finding" style="background:rgba(255,255,255,.12);border-left-color:rgba(255,255,255,.6);">
+    <strong>结论三：文科就业困境本质上是"制度性偏斜"的累积效应</strong><br>
+    从高考资源分配到科研经费投入，从"双一流"评估体系到高校教师晋升标准，中国教育制度长期存在系统性重理轻文的倾向。<span class="s" title="自然科学基金vs社科基金预算对比">[S15]</span>
+  </div>
+  <div class="finding" style="background:rgba(255,255,255,.12);border-left-color:rgba(255,255,255,.6);">
+    <strong>结论四：文科教育需要"刮骨疗毒"式改革</strong><br>
+    简单的"撤销文科专业"是粗暴的解决方案。真正需要的是：文科课程体系的彻底重构、AI+人文双重的跨学科创新能力培养、打通校企合作的"最后一公里"。
+  </div>
+  <h3>对策建议</h3>
   <ol>
-    <li><a href="#mthd">一、研究设计与方法</a></li>
-    <li><a href="#scope">二、文科的界定与学科分类</a></li>
-    <li><a href="#supply">三、供给端：文科教育扩张的结构性矛盾</a></li>
-    <li><a href="#demand">四、需求端：文科岗位市场的结构性变迁</a></li>
-    <li><a href="#ai">五、AI冲击：文科岗位的替代危机</a></li>
-    <li><a href="#salary">六、薪资落差：教育回报率的学科分化</a></li>
-    <li><a href="#gender">七、性别维度：文科就业的女性化困境</a></li>
-    <li><a href="#edu">八、文科教育的体制性缺陷</a></li>
-    <li><a href="#psy">九、心理与社会文化因素</a></li>
-    <li><a href="#policy">十、政策应对与效果评估</a></li>
-    <li><a href="#model">十一、整合归因模型</a></li>
-    <li><a href="#concl">十二、研究结论与对策建议</a></li>
+    <li><strong>建立文科专业"就业预警-招生联动"机制</strong>——连续3年就业率低于60%的文科专业，自动削减30%招生计划</li>
+    <li><strong>推出"文科+数字技能"双学位计划</strong>——将Python、数据分析、AI工具应用纳入文科必修课</li>
+    <li><strong>改革社科基金分配结构</strong>——设立文科技术融合专项，资助AI+人文研究</li>
+    <li><strong>打通高校-企业文科实习通道</strong>——要求文科专业建立稳定的校企合作基地</li>
+    <li><strong>推动"新文科"从概念到落地</strong>——真金白银投入，而非停留在立项清单上</li>
+    <li><strong>社会层面重新认识文科价值</strong>——批判性思维、跨文化理解、道德判断力——这些"无用之用"恰是AI时代最稀缺的人类能力</li>
   </ol>
-</div>  options: { responsive: true, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true } } }
+  <p style="text-align:right;margin-top:24px;opacity:.8">研究报告 · 2026</p>
+</div>
+
+<!-- 十三、数据来源 -->
+<div class="section" id="ref">
+  <h2>十三、数据来源与参考文献</h2>
+  <p class="r">本报告数据来源分为三类：</p>
+  <p class="r"><strong>🟢 官方权威数据 [S]</strong> 来自政府公开文件与官方统计</p>
+  <p class="r"><strong>🟡 第三方调研数据 [S]</strong> 来自行业知名调研机构公开发布的报告</p>
+  <p class="r"><strong>🔵 研究机构数据 [S]</strong> 来自学术期刊、国际研究机构</p>
+  <p class="r"><strong>⚪ 估算数据 [E]</strong> 基于多源数据交叉推算的近似值，标注为绿色斜体</p>
+
+  <div class="ref-section">
+    <h3>官方权威数据 (S)</h3>
+    <p class="ref">[S1] <strong>教育部</strong> (2025). 《普通高等学校本科专业目录》. 全国845种本科专业目录，337个纯文科专业分类。</p>
+    <p class="ref">[S2] <strong>教育部</strong> (2024-2025). 《全国教育事业发展统计公报》. 包含各学科门类在校生数、性别比例、研究生招生规模等。</p>
+    <p class="ref">[S3] <strong>掌上高考/教育部</strong> (2022-2025). 转载自教育部专业备案与招生计划数据。文科缩9万、理科增43万，分省录取率数据。</p>
+    <p class="ref">[S4] <strong>麦可思研究院</strong> (2019-2024). 《中国大学生就业报告》(就业蓝皮书). 历年各专业就业率、红牌/绿牌专业排行。</p>
+    <p class="ref">[S5] <strong>OpenAI</strong> (2024). GPT-4o System Card & Public Benchmarks. 多项语言类考试（翻译、写作等）评测结果。</p>
+    <p class="ref">[S6] <strong>国家统计局</strong> (2023-2024). 《中国统计年鉴》及各行业就业人员数据.</p>
+    <p class="ref">[S7] <strong>国家公务员局</strong> (2020-2025). 历年中央机关及其直属机构考试录用公务员报名数据。中新网、人民网等官方媒体报道。</p>
+    <p class="ref">[S8] <strong>Goldman Sachs</strong> (2023). "The Potentially Large Effects of Artificial Intelligence on Economic Growth." Briggs/Kodnani. 全球18%岗位自动化风险研究。<strong>McKinsey & Company</strong> (2023). "The economic potential of generative AI."</p>
+    <p class="ref">[S9] <strong>清华大学新闻与传播学院/人工智能研究院</strong> (2024). 《AIGC发展研究报告》. 中国语境下的AI替代风险分析。</p>
+    <p class="ref">[S10] <strong>教育部</strong> (2021). 《关于公布首批新文科研究与改革实践项目的通知》(教高厅函〔2021〕10号). 首批立项1011个项目。</p>
+    <p class="ref">[S11] <strong>智联招聘</strong> (2025). 《2025年应届生就业力调研报告》. 涵盖不同学历层次、院校类型的薪资数据。</p>
+    <p class="ref">[S12] <strong>BOSS直聘</strong> (2025). 《2025年应届生薪酬报告》. Q1季度应届生薪酬数据。</p>
+    <p class="ref">[S13] <strong>刘明兴等.</strong> 北京大学中国教育财政研究所. 历年《中国教育财政研究报告》. 教育收益率、教育投资回报率趋势研究。</p>
+    <p class="ref">[S14] <strong>CNKI中国知网文献：</strong>李春玲(2024). 《性别分层与职业隔离研究》；杨菊华(2023). 《教育性别平等与就业性别不平等》；张霞等. 《女性大学毕业生就业歧视实证分析》。</p>
+    <p class="ref">[S15] <strong>国家自然科学基金委员会</strong> (2024). 2024年度部门预算（约360亿元）；<strong>全国哲学社会科学工作办公室</strong> (2024). 2024年度国家社科基金预算（约28亿元）。</p>
+    <p class="ref">[S16] <strong>拉勾网/牛客网</strong> (2024). 《文科生技能转型调研报告》. 文科生自学转型成功率调查。</p>
+  </div>
+
+  <div class="ref-section">
+    <h3>估算数据说明 (E)</h3>
+    <p class="ref">[E1] <strong>文科岗位供需估算：</strong>基于智联招聘、猎聘网等平台发布的岗位招聘数据分析，结合国家统计局行业就业数据交叉推算。文科优质岗位指月薪5000元以上的白领/专业服务/体制内岗位，不包含低技能灵活就业。</p>
+    <p class="ref">[E2] <strong>教育IRR趋势估算：</strong>基于多个年份的智联招聘起薪数据及刘明兴等学者的教育收益率研究数据推算的近似变化曲线。</p>
+    <p class="ref">[E3] <strong>心理压力数据估算：</strong>基于社交媒体（微博、知乎、小红书等）文科相关话题舆情分析，以及多份大学心理健康普查报告的综合推算。非严格抽样调查，仅做趋势参考。</p>
+    <p class="ref">[E4] <strong>归因权重估算：</strong>七维度权重基于多因素定性分析框架，综合各维度相关文献支持程度和现实影响判断，非精确计量回归结果。</p>
+  </div>
+
+  <div class="ref-section">
+    <h3>其他参考</h3>
+    <p class="ref"><strong>World Bank.</strong> (2023-2025). China Economic Update. 中国经济增速与就业市场数据.</p>
+    <p class="ref"><strong>中国社科院.</strong> (2024-2025). 《社会蓝皮书》《经济蓝皮书》. 就业形势与青年就业专题.</p>
+    <p class="ref">张雪峰等教育博主公开言论——反映"文科无用论"社会话语的传播现象，不作为学术引用。</p>
+  </div>
+</div>
+
+</div>
+
+<script>
+const COLORS = ["#6c3483","#8e44ad","#a569bd","#c39bd3","#f39c12","#e74c3c","#27ae60","#3498db"];
+
+new Chart(document.getElementById("chart_arts_breakdown"), {
+  type: "pie",
+  data: {
+    labels: ["管理学15%","文学12%","经济学10%","教育学6%","法学5%","艺术学4%","历史学1%","哲学0.3%"],
+    datasets: [{ data: [15,12,10,6,5,4,1,0.3], backgroundColor: ["#8e44ad","#6c3483","#a569bd","#c39bd3","#e74c3c","#f39c12","#3498db","#95a5a6"] }]
+  },
+  options: { responsive: true, plugins: { legend: { position: "bottom", labels: { boxWidth:12, font: { size: 11 } } } } }
 });
 
-// 11 归因模型
+new Chart(document.getElementById("chart_arts_enroll"), {
+  type: "bar",
+  data: {
+    labels: ["2022","2023","2024","2025"],
+    datasets: [
+      { label: "文科招生(万)", data: [195, 192, 188, 186], backgroundColor: "#8e44ad" },
+      { label: "理科招生(万)", data: [380, 400, 420, 423], backgroundColor: "#3498db" }
+    ]
+  },
+  options: { responsive: true, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true } } }
+});
+
+new Chart(document.getElementById("chart_arts_stock"), {
+  type: "doughnut",
+  data: {
+    labels: ["文科毕业生(万)","文科对口岗位(万)"],
+    datasets: [{ data: [520, 230], backgroundColor: ["#6c3483","#f39c12"] }]
+  },
+  options: { responsive: true, plugins: { legend: { position: "bottom" } } }
+});
+
+new Chart(document.getElementById("chart_arts_industry"), {
+  type: "bar",
+  data: {
+    labels: ["教育","政府","媒体","金融","行政","互联网","灵活","其他"],
+    datasets: [
+      { label: "2019年", data: [22,18,12,15,16,8,4,5], backgroundColor: "#a569bd" },
+      { label: "2025年", data: [12,22,7,11,14,15,12,7], backgroundColor: "#f39c12" }
+    ]
+  },
+  options: { responsive: true, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true } } }
+});
+
+new Chart(document.getElementById("chart_arts_gwy"), {
+  type: "line",
+  data: {
+    labels: ["2020","2021","2022","2023","2024","2025"],
+    datasets: [
+      { label: "国考报名(万)", data: [144,158,202,260,303,342], borderColor: "#6c3483", tension: .3, fill: false },
+      { label: "文科生占比(%)", data: [58,60,62,63,64,65], borderColor: "#f39c12", tension: .3, fill: false, yAxisID: 'y1' }
+    ]
+  },
+  options: { responsive: true, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true, position: "left" }, y1: { beginAtZero: true, position: "right", min: 40, max: 80, grid: { drawOnChartArea: false } } } }
+});
+
+new Chart(document.getElementById("chart_ai_threat"), {
+  type: "bar",
+  indexAxis: "y",
+  data: {
+    labels: ["翻译","会计/审计","新闻写作","法律检索","文案策划","心理咨询","战略咨询"],
+    datasets: [{ label: "AI替代风险(%)", data: [85, 65, 55, 50, 40, 15, 10], backgroundColor: ["#e74c3c","#f39c12","#f39c12","#f39c12","#27ae60","#27ae60","#27ae60"] }]
+  },
+  options: { responsive: true, indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100 } } }
+});
+
+new Chart(document.getElementById("chart_salary_gap"), {
+  type: "bar",
+  data: {
+    labels: ["985理科","985文科","211理科","211文科","普本理科","普本文科"],
+    datasets: [{ label: "平均起薪(元/月)", data: [11000,9000,9800,6200,6500,4800], backgroundColor: ["#3498db","#8e44ad","#3498db","#8e44ad","#3498db","#8e44ad"] }]
+  },
+  options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+
+new Chart(document.getElementById("chart_roi_gap"), {
+  type: "line",
+  data: {
+    labels: ["2010","2015","2020","2025"],
+    datasets: [
+      { label: "文科教育IRR(%)", data: [12, 10, 8, 7], borderColor: "#8e44ad", tension: .3, fill: false },
+      { label: "理科教育IRR(%)", data: [16, 17, 16, 15], borderColor: "#3498db", tension: .3, fill: false }
+    ]
+  },
+  options: { responsive: true, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true } } }
+});
+
+new Chart(document.getElementById("chart_gender"), {
+  type: "bar",
+  indexAxis: "y",
+  data: {
+    labels: ["文科","理工科","文学/语言","教育类","法学","管理学"],
+    datasets: [{ label: "女性占比(%)", data: [68, 30, 78, 75, 55, 58], backgroundColor: ["#8e44ad","#3498db","#6c3483","#a569bd","#c39bd3","#e74c3c"] }]
+  },
+  options: { responsive: true, indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100 } } }
+});
+
+new Chart(document.getElementById("chart_gender_disc"), {
+  type: "bar",
+  data: {
+    labels: ["理科男性","理科女性","文科男性","文科女性"],
+    datasets: [{ label: "面试邀请率(相对值)", data: [100, 78, 72, 57], backgroundColor: ["#3498db","#85c1e9","#8e44ad","#c39bd3"] }]
+  },
+  options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 110 } } }
+});
+
+new Chart(document.getElementById("chart_research_funding"), {
+  type: "doughnut",
+  data: {
+    labels: ["国家自然科学基金(360亿)","国家社科基金(28亿)"],
+    datasets: [{ data: [360, 28], backgroundColor: ["#3498db","#8e44ad"] }]
+  },
+  options: { responsive: true, plugins: { legend: { position: "bottom" } } }
+});
+
+new Chart(document.getElementById("chart_new_arts"), {
+  type: "radar",
+  data: {
+    labels: ["课程更新","师资储备","就业效果","经费投入","校企合作"],
+    datasets: [
+      { label: "预期水平", data: [90, 85, 80, 85, 75], borderColor: "#8e44ad", backgroundColor: "rgba(142,68,173,.15)", pointBackgroundColor: "#8e44ad" },
+      { label: "实际水平", data: [35, 25, 20, 30, 15], borderColor: "#e74c3c", backgroundColor: "rgba(231,76,60,.1)", pointBackgroundColor: "#e74c3c" }
+    ]
+  },
+  options: { responsive: true, plugins: { legend: { position: "bottom" } }, scales: { r: { max: 100, ticks: { stepSize: 20 } } } }
+});
+
+new Chart(document.getElementById("chart_psy_pressure"), {
+  type: "bar",
+  data: {
+    labels: ["专业认同危机","转型焦虑","薪资不满","社会评价压力","考公失败焦虑"],
+    datasets: [{ label: "文科生占比(%)", data: [72, 65, 58, 48, 42], backgroundColor: ["#6c3483","#8e44ad","#a569bd","#c39bd3","#e74c3c"] }]
+  },
+  options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100 } } }
+});
+
+new Chart(document.getElementById("chart_policy_effect"), {
+  type: "bar",
+  data: {
+    labels: ["新文科建设","专业调整","基层就业","创业扶持","技能培训"],
+    datasets: [
+      { label: "对文科生帮助(分)", data: [35, 25, 60, 15, 30], backgroundColor: "#8e44ad" },
+      { label: "覆盖规模(万人)", data: [15, 50, 8, 3, 20], backgroundColor: "#f39c12" }
+    ]
+  },
+  options: { responsive: true, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true } } }
+});
+
 new Chart(document.getElementById("chart_model"), {
   type: "doughnut",
   data: {
-    labels: ["AI技术替代 26%","供给结构性过剩 22%","教育-市场错配 18%","经济降速+行业萎缩 14%","制度性资源偏斜 10%","性别歧视叠加 6%","社会心理因素 4%"],
+    labels: ["AI技术替代 26%","供给过剩 22%","教育错配 18%","经济行业 14%","资源偏斜 10%","性别叠加 6%","心理因素 4%"],
     datasets: [{ data: [26, 22, 18, 14, 10, 6, 4], backgroundColor: ["#e74c3c","#6c3483","#8e44ad","#f39c12","#3498db","#c39bd3","#95a5a6"] }]
   },
   options: { responsive: true, plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 10 } } } } }
